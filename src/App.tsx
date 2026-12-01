@@ -1,29 +1,25 @@
 import React from 'react';
 import { useAuth } from './lib/AuthContext';
-import { Github, LogOut, MessageSquare } from 'lucide-react';
+import { Github, LogOut, Loader2 } from 'lucide-react';
 
 export default function App() {
-  const { user, signInWithGoogle, signOutUser } = useAuth();
+  const { user, loading, signInWithGoogle, signOutUser } = useAuth();
+
+  if (loading) return <div className='h-screen flex items-center justify-center'><Loader2 className='animate-spin' /></div>;
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center p-4">
-      <div className="max-w-md w-full bg-[#202c33] rounded-lg shadow-xl p-8 border border-[#313d45]">
-        <h1 className="text-2xl font-bold mb-6 text-center text-[#00a884] flex items-center justify-center gap-2">
-          <MessageSquare /> WhatsAI Studio
-        </h1>
-        {!user ? (
-          <button onClick={signInWithGoogle} className="w-full bg-[#00a884] py-3 rounded-md font-semibold hover:bg-[#008f75] transition">
-            Conectare cu Google
-          </button>
+    <div className='min-h-screen bg-gray-50 p-8'>
+      <header className='flex justify-between items-center mb-8'>
+        <h1 className='text-2xl font-bold flex items-center gap-2'><Github /> WhatsAI Studio</h1>
+        {user ? (
+          <button onClick={signOutUser} className='bg-red-500 text-white px-4 py-2 rounded flex items-center gap-2'><LogOut size={16}/> Logout</button>
         ) : (
-          <div className="text-center">
-            <p className="mb-4">Bun venit, {user.displayName}</p>
-            <button onClick={signOutUser} className="text-red-400 flex items-center gap-2 mx-auto">
-              <LogOut size={16} /> Deconectare
-            </button>
-          </div>
+          <button onClick={signInWithGoogle} className='bg-blue-600 text-white px-4 py-2 rounded'>Sign In</button>
         )}
-      </div>
+      </header>
+      <main className='bg-white p-6 rounded-lg shadow'>
+        {user ? <p>Welcome, {user.email}</p> : <p>Please sign in to manage projects.</p>}
+      </main>
     </div>
   );
 }
