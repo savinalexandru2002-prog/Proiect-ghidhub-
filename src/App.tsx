@@ -1,9 +1,19 @@
-import React from 'react';
-import { useAuth } from './lib/AuthContext';
+import React, { useState } from 'react';
 import { Github, LogOut, Loader2 } from 'lucide-react';
 
 export default function App() {
-  const { user, loading, signInWithGoogle, signOutUser } = useAuth();
+  const [loading, setLoading] = useState(false);
+  const [user, setUser] = useState<{ email: string } | null>(null);
+
+  const signInWithGoogle = () => {
+    setLoading(true);
+    setTimeout(() => {
+      setUser({ email: 'user@example.com' });
+      setLoading(false);
+    }, 1000);
+  };
+
+  const signOutUser = () => setUser(null);
 
   if (loading) return <div className='h-screen flex items-center justify-center'><Loader2 className='animate-spin' /></div>;
 
